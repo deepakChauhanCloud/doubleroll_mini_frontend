@@ -1,0 +1,64 @@
+/* Full screen wrapper to dim the rest of the page */
+.loader-screen {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #ffffff; 
+  z-index: 9999;
+}
+
+/* YOUR UPDATED CSS */
+.loader-bg {
+  background: url("../../assets/loading-bg.svg") no-repeat;
+  background-position: center;
+  /* background-size: contain;  */
+  width: 100%;
+  max-width: 500px; /* Adjust based on your SVG width */
+  height: 276px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.loader-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 60%; /* Keeps the bar from touching the SVG edges */
+}
+
+.loader-logo {
+  width: 150px;
+  margin-bottom: 20px;
+}
+
+/* Progress Bar Logic */
+.progress-wrapper {
+  width: 100%;
+}
+
+.progress-bar-container {
+  width: 100%;
+  height: 10px;
+  background: rgba(0, 0, 0, 0.05);
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid #ddd;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #FCD56C 0%, #E63B45 100%);
+  border-radius: 20px;
+  transition: width 0.4s ease-out;
+}
+
+.progress-text {
+  margin-top: 8px;
+  font-size: 12px;
+  font-weight: 800;
+  color: #fff;
+  letter-spacing: 1px;
+}

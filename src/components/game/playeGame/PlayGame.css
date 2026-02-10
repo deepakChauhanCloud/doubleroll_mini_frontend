@@ -1,0 +1,209 @@
+.bet_panel {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 10px;
+}
+
+.bet-grid {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  max-width: 480px;
+  gap: 8px;
+}
+
+.bet-button {
+  flex: 1;
+  height: 54px;
+  border-radius: 8px;
+  display: flex;
+  /* justify-content: center; */
+  align-items: center;
+  cursor: pointer;
+  position: relative;
+  border: none;
+  padding: 10px;
+}
+
+.btn-black {
+  background: linear-gradient(180deg, #3a3b3c 0%, #1a1b1c 100%);
+}
+.btn-green {
+  background: linear-gradient(180deg, #1dba9f 0%, #14806d 100%);
+}
+.btn-red {
+  background: linear-gradient(180deg, #ec4e57 0%, #b82d35 100%);
+}
+
+.multiplier-text {
+  color: white;
+  font-weight: 800;
+  font-size: 16px;
+  margin-left: 20px;
+}
+
+/* --- RECTANGULAR HISTORY SECTION --- */
+.history_footer_wrapper {
+  /* margin-top: 30px; */
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.game-history-container {
+  width: 480px;
+  height: 30px;
+  /* background: #FFFFFF; */
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 0 10px;
+}
+
+.history-rect {
+  width: 32px;
+  height: 14px;
+  border: 0.72px solid;
+  opacity: 1;
+  border-radius: 3px;
+  border-width: 0.72px;
+}
+
+/* Green Rect with Gradient Border */
+.rect-green {
+  background-color: #209985;
+  border-image-source: linear-gradient(180deg, #209985 0%, #d6d5d6 100%);
+  border-image-slice: 1;
+}
+
+/* Red Rect with Gradient Border */
+.rect-red {
+  background-color: #e63b45;
+  border-image-source: linear-gradient(180deg, #e63b45 0%, #d6d5d6 100%);
+  border-image-slice: 1;
+}
+
+/* Black Rect with Gradient Border */
+.rect-black {
+  background-color: #1a1a1a;
+  border-image-source: linear-gradient(180deg, #1a1a1a 0%, #d6d5d6 100%);
+  border-image-slice: 1;
+}
+
+.bet_coin_amt {
+  position: absolute;
+  top: 0px; /* Thoda upar adjust kiya */
+  right: 0px; /* Thoda side mein adjust kiya */
+  background-size: contain; /* Pure chip dikhane ke liye */
+  background-repeat: no-repeat;
+  background-position: center;
+  width: 30px; /* Icon size thoda bada kiya readable hone ke liye */
+  height: 30px;
+  color: #000;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.5));
+  z-index: 10;
+  font-size: 10px;
+}
+
+/* Button indicator adjustments */
+.btn-circle-indicator {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 1.5px solid #fff;
+  margin-right: 5px;
+}
+
+.bet-button {
+  position: relative;
+  overflow: visible !important;
+}
+
+/* Baki Rectangles aur Button CSS same rahega... */
+
+
+.NewRoundOverlays-mob {
+  align-items: center;
+  -webkit-animation: scale-up-center 0.4s cubic-bezier(0.39, 0.575, 0.565, 1)
+    both;
+  animation: scale-up-center 0.4s cubic-bezier(0.39, 0.575, 0.565, 1) both;
+  background-color: rgba(0, 0, 0, 0.729);
+  bottom: 0;
+  display: flex;
+  height: 100%;
+  max-height: 400px;
+  top: 0;
+  /* border-radius: 6px; */
+  justify-content: center;
+  position: absolute;
+  width: 100%;
+  z-index: 5;
+}
+
+
+
+.NewRoundImage {
+  width: 70%;
+}
+
+.win-odds-btn {
+  /* -webkit-animation: popup 1s; */
+  animation: popup 1s;
+  background: #1df59a !important;
+}
+
+@keyframes popup {
+  0% {
+    transform: scale(1);
+  }
+  25% {
+    transform: scale(1.1);
+  }
+  50% {
+    transform: scale(1);
+  }
+  75% {
+    transform: scale(1.1);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+
+/* Golden Winner Highlight - Only Color #ffb322 */
+.win-odds-btn {
+  position: relative;
+  z-index: 5;
+  /* Sirf border aur shadow ka color #ffb322 rakha hai */
+  border: 2px solid #ffb322 !important; 
+  box-shadow: 0 0 15px #ffb322;
+  
+  /* Pop up down animation trigger */
+  animation: popup-down 0.6s infinite alternate ease-in-out;
+}
+
+/* Sirf Up aur Down (Scale) move karne ke liye */
+@keyframes popup-down {
+  0% {
+    transform: scale(1); /* Normal position */
+  }
+  100% {
+    transform: scale(1.08); /* Up / Pop position */
+  }
+}
+
+/* Button ke andar ka indicator bhi golden ho jayega */
+.win-odds-btn .btn-circle-indicator {
+  border-color: #ffb322 !important;
+  box-shadow: 0 0 5px #ffb322;
+}

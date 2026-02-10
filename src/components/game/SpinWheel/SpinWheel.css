@@ -1,0 +1,104 @@
+.modal-backdrop-history {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(255, 255, 255, 0.2); 
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+}
+
+.wheel-main-wrapper {
+  position: relative;
+  /* top: 101px; */ /* Agar exact 101px top chahiye toh isse enable karein */
+}
+
+/* --- YOUR PROVIDED CONTAINER SPECS --- */
+.custom-wheel-container {
+  width: 480px;
+  height: 140px;
+  background: #FFFFFF;
+  border-top: 2px solid #FCD56C;
+  border-bottom: 2px solid #FCD56C;
+  opacity: 1;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: visible; /* Pointer ko bahar dikhane ke liye visible rakha hai */
+}
+
+.roulette_overflow_box {
+  width: 100%;
+  height: 70px; /* Slider height */
+  overflow: hidden;
+  position: relative;
+}
+
+/* ROLLING Text Overlay */
+.rolling-status-overlay {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 100;
+  font-weight: 700;
+  font-size: 16px;
+  color: #000;
+  /* letter-spacing: 2px; */
+}
+
+/* --- POINTER DOWNSIDE --- */
+.pointer-bottom-wrapper {
+  position: absolute;
+  bottom: -1px; /* Adjusting below the wheel border */
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 110;
+}
+
+.pointer_img {
+  width: 40px;
+  height: auto;
+  /* Rotate 180 if your icon points down, to make it point UP to the numbers */
+  /* transform: rotate(180deg); */
+}
+
+.side-fade {
+  position: absolute;
+  width: 80px;
+  height: 100%;
+  z-index: 50;
+  pointer-events: none;
+}
+.fade-left { left: 0; background: linear-gradient(to right, #FFFFFF, transparent); }
+.fade-right { right: 0; background: linear-gradient(to left, #FFFFFF, transparent); }
+
+.game-roulette__brum {
+  display: flex;
+  align-items: center;
+}
+
+.game-roulette__brum.animate {
+  transition: transform 6s cubic-bezier(0.1, 0.7, 0.1, 1);
+  transform: translateX(var(--endPos));
+}
+
+.game-roulette__item {
+  min-width: 70px;
+  height: 70px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 32px;
+  font-weight: 900;
+  color: #fff;
+}
+
+/* Item Colors */
+.item-red { background: #e74c3c; }
+.item-black { background: #2c3e50; }
+.item-green { background: #27ae60; }

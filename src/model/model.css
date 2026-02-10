@@ -1,0 +1,257 @@
+.modal-backdrop-history {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(255, 255, 255, 0.2); 
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+}
+
+.bet_history_model {
+  width: 98%;
+  height: 190px;
+  margin-top: 2rem; 
+  /* background: rgba(31, 36, 50, 1); */
+  background-image: url('../assets/\ historybg.svg');
+  background-repeat: no-repeat;
+  background-position: center;
+  border-radius: 5px;
+  border: 1px solid rgba(54, 62, 80, 1);
+}
+
+.bet_history_hrader {
+  height: 36px;
+  /* background: linear-gradient(90deg, #262735 0%, #3e4760 47.6%, #262735 100%); */
+  /* border-bottom: 1px solid rgba(54, 62, 80, 1); */
+  display: flex;
+  /* justify-content: center; */
+  align-items: center;
+  color: rgba(211, 211, 211, 1);
+  font-weight: 600;
+  font-size: 14px;
+  position: relative;
+  padding: 0px 10px;
+}
+
+.cross_icon {
+  position: absolute;
+  right: 1rem;
+}
+
+.middle-content {
+  align-items: center;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  /* font-family: Montserrat-SemiBold; */
+  font-weight: bold;
+  height: 152px;
+  justify-content: space-between;
+  overflow: scroll;
+  text-align: center;
+}
+
+.middle-content table {
+  border-collapse: collapse;
+  font-size: 16px;
+  /* height: 100%; */
+  overflow: auto;
+  text-align: center;
+  width: 100%;
+  border-spacing: 0;
+}
+
+/* .middle-content tr {
+  border-bottom: 1px solid #cf8d2e;
+} */
+
+.middle-content th {
+  font-size: 14px;
+  padding: 5px;
+  height: 30px;
+  font-weight: 500;
+  width: 20%;
+  color: rgba(211, 211, 211, 1);
+  /* background-color: rgba(31, 36, 50, 1); */
+  text-align: center;
+  /* text-transform: uppercase; */
+}
+
+.middle-content td {
+  font-size: 12px;
+  padding: 5px;
+  width: 20%;
+  height: 30px;
+  color: #fff;
+  font-weight: 400;
+  /* background: rgba(44, 50, 66, 1); */
+}
+
+.r_container {
+  padding-inline: 1rem;
+}
+
+.r_text_top {
+  font-weight: 400;
+  font-size: 14px;
+  color: rgba(211, 211, 211, 1);
+  padding-block: 7px;
+}
+
+.r_limits_section {
+  display: flex;
+  justify-content: space-between;
+  padding-block: 8px;
+}
+
+.bottom_border {
+  border-bottom: 0.5px solid rgba(54, 62, 80, 1);
+}
+
+.r_limit_text {
+  font-weight: 600;
+  font-size: 14px;
+  color: rgba(127, 140, 167, 1);
+}
+
+.r-limit_money {
+  padding-inline: 6px;
+  font-weight: 600;
+  font-size: 12px;
+  padding-block: 2px;
+  border-radius: 20px;
+  background: rgba(65, 72, 91, 1);
+  color: rgba(211, 211, 211, 1);
+}
+
+.rules_container {
+  padding-inline: 1rem;
+  padding-block: 8px;
+  height: 140px;
+  overflow-x: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+.rules_container p {
+  font-size: 12px;
+  color: #D3D3D3;
+  font-family: poppins-regular;
+  font-weight: 400;
+}
+
+.rules_container ul {
+  padding-left: 1rem;
+}
+
+.rules_container li {
+  font-size: 12px;
+  color: #fff;
+  margin-bottom: 5px;
+}
+
+.odd_color {
+  /* background-color: rgba(31, 36, 50, 1); */
+}
+
+.middle-content thead th {
+  /* position: sticky; */
+  top: 0;
+  z-index: 10;
+}
+
+.loader {
+  width: 40px;
+  height: 40px;
+  border: 4px solid #fff;
+  border-bottom-color: transparent;
+  border-radius: 50%;
+  display: inline-block;
+  box-sizing: border-box;
+  animation: rotation 1s linear infinite;
+}
+
+@keyframes rotation {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.payout_table {
+  align-items: center;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  /* font-family: Montserrat-SemiBold; */
+  font-weight: bold;
+  /* height: 200px; */
+  justify-content: space-between;
+  /* overflow: scroll; */
+  text-align: center;
+}
+
+.payout_table table {
+  border-collapse: collapse;
+  font-size: 16px;
+  /* height: 100%; */
+  overflow: auto;
+  text-align: center;
+  width: 100%;
+  border-spacing: 0;
+}
+
+/* .middle-content tr {
+  border-bottom: 1px solid #cf8d2e;
+} */
+
+.payout_table th {
+  font-size: 12px;
+  padding: 5px;
+  height: 30px;
+  font-weight: 500;
+  width: 33.33%;
+  color: rgba(211, 211, 211, 1);
+  background-color: rgba(31, 36, 50, 1);
+  text-align: center;
+  /* text-transform: uppercase; */
+  border: 1px solid #ffffff65;
+}
+
+.payout_table td {
+  font-size: 10px;
+  padding: 5px;
+  width: 20%;
+  height: 30px;
+  color: #fff;
+  font-weight: 400;
+  background: rgba(44, 50, 66, 1);
+  border: 1px solid #ffffff65;
+}
+
+.payout_text {
+  width: 100%;
+  color: #fff;
+  font-family: Poppins;
+font-weight: 600;
+font-style: SemiBold;
+font-size: 12px;
+line-height: 100%;
+letter-spacing: 0%;
+
+
+}
+
+.pout_con {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}

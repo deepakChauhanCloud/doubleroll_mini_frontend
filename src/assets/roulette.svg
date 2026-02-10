@@ -1,0 +1,377 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 240.33 240.33">
+  <defs>
+    <style>
+      .cls-1 {
+        filter: url(#drop-shadow-1);
+      }
+
+      .cls-1, .cls-2, .cls-3, .cls-4, .cls-5, .cls-6, .cls-7, .cls-8, .cls-9, .cls-10, .cls-11, .cls-12, .cls-13 {
+        fill: #d3d3d3;
+        font-family: ClarendonBT-Bold, 'Clarendon BT';
+        font-size: 30px;
+        font-weight: 700;
+      }
+
+      .cls-2 {
+        filter: url(#drop-shadow-6);
+      }
+
+      .cls-14 {
+        fill: url(#linear-gradient-2);
+      }
+
+      .cls-15 {
+        fill: #9d9d9d;
+      }
+
+      .cls-15, .cls-16, .cls-17, .cls-18, .cls-19 {
+        mix-blend-mode: multiply;
+      }
+
+      .cls-4 {
+        filter: url(#drop-shadow-11);
+      }
+
+      .cls-20 {
+        fill: url(#linear-gradient-10);
+      }
+
+      .cls-21 {
+        fill: url(#linear-gradient-12);
+      }
+
+      .cls-16 {
+        fill: url(#Degradado_sin_nombre_19);
+      }
+
+      .cls-17 {
+        fill: url(#Degradado_sin_nombre_3);
+      }
+
+      .cls-17, .cls-18 {
+        opacity: .5;
+      }
+
+      .cls-18 {
+        fill: url(#Degradado_sin_nombre_3-2);
+      }
+
+      .cls-22 {
+        fill: url(#linear-gradient-4);
+      }
+
+      .cls-5 {
+        filter: url(#drop-shadow-7);
+      }
+
+      .cls-23 {
+        fill: url(#linear-gradient-3);
+      }
+
+      .cls-24 {
+        fill: url(#linear-gradient-5);
+      }
+
+      .cls-6 {
+        filter: url(#drop-shadow-3);
+      }
+
+      .cls-25 {
+        isolation: isolate;
+      }
+
+      .cls-7 {
+        filter: url(#drop-shadow-10);
+      }
+
+      .cls-26 {
+        fill: url(#linear-gradient-8);
+      }
+
+      .cls-8 {
+        filter: url(#drop-shadow-9);
+      }
+
+      .cls-9 {
+        filter: url(#drop-shadow-4);
+      }
+
+      .cls-27 {
+        fill: url(#Degradado_sin_nombre_149);
+        mix-blend-mode: overlay;
+      }
+
+      .cls-19 {
+        fill: url(#Degradado_sin_nombre_15);
+      }
+
+      .cls-28 {
+        fill: url(#linear-gradient-14);
+      }
+
+      .cls-10 {
+        filter: url(#drop-shadow-12);
+      }
+
+      .cls-29 {
+        fill: url(#linear-gradient-17);
+      }
+
+      .cls-30 {
+        fill: url(#linear-gradient-7);
+      }
+
+      .cls-31 {
+        fill: url(#linear-gradient-9);
+      }
+
+      .cls-32 {
+        fill: url(#linear-gradient-11);
+      }
+
+      .cls-11 {
+        filter: url(#drop-shadow-8);
+      }
+
+      .cls-33 {
+        fill: url(#linear-gradient-6);
+      }
+
+      .cls-34 {
+        stroke: url(#linear-gradient-13);
+      }
+
+      .cls-34, .cls-35 {
+        fill: none;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        stroke-width: 2px;
+      }
+
+      .cls-12 {
+        filter: url(#drop-shadow-2);
+      }
+
+      .cls-13 {
+        filter: url(#drop-shadow-5);
+      }
+
+      .cls-36 {
+        fill: url(#linear-gradient-16);
+      }
+
+      .cls-35 {
+        stroke: url(#linear-gradient-15);
+      }
+
+      .cls-37 {
+        fill: url(#linear-gradient);
+      }
+
+      .cls-38 {
+        fill: #3a3232;
+      }
+    </style>
+    <linearGradient id="linear-gradient" x1="119.51" y1="124.42" x2="89.35" y2="237.38" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#606b82"/>
+      <stop offset="1" stop-color="#282f3f"/>
+    </linearGradient>
+    <linearGradient id="linear-gradient-2" x1="116.69" y1="121.31" x2="1.8" y2="152.53" xlink:href="#linear-gradient"/>
+    <linearGradient id="linear-gradient-3" x1="123.97" y1="123.51" x2="206.96" y2="207.02" xlink:href="#linear-gradient"/>
+    <linearGradient id="linear-gradient-4" x1="117.18" y1="117.07" x2="36.16" y2="36.19" xlink:href="#linear-gradient"/>
+    <linearGradient id="linear-gradient-5" x1="121.83" y1="115.68" x2="151.32" y2="6.15" xlink:href="#linear-gradient"/>
+    <linearGradient id="linear-gradient-6" x1="124.88" y1="119.52" x2="238.91" y2="88.96" xlink:href="#linear-gradient"/>
+    <linearGradient id="linear-gradient-7" x1="116" y1="125.64" x2="34.4" y2="207.58" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#d5244d"/>
+      <stop offset="1" stop-color="#591c2f"/>
+    </linearGradient>
+    <linearGradient id="linear-gradient-8" x1="121.6" y1="124.77" x2="151.62" y2="236.97" xlink:href="#linear-gradient-7"/>
+    <linearGradient id="linear-gradient-9" x1="120.93" y1="119.23" x2="89.4" y2="4.92" xlink:href="#linear-gradient-7"/>
+    <linearGradient id="linear-gradient-10" x1="119.47" y1="121.01" x2="4.36" y2="90.17" xlink:href="#linear-gradient-7"/>
+    <linearGradient id="linear-gradient-11" x1="123.43" y1="121.97" x2="238.4" y2="152.9" xlink:href="#linear-gradient-7"/>
+    <linearGradient id="linear-gradient-12" x1="122.81" y1="119.16" x2="205.82" y2="36.14" xlink:href="#linear-gradient-7"/>
+    <linearGradient id="linear-gradient-13" x1="120.17" y1="0" x2="120.17" y2="240.33" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#f3ec5b"/>
+      <stop offset=".5" stop-color="#be8b12"/>
+      <stop offset="1" stop-color="#ecbe12"/>
+    </linearGradient>
+    <radialGradient id="Degradado_sin_nombre_19" data-name="Degradado sin nombre 19" cx="442" cy="29.78" fx="442" fy="29.78" r="78.84" gradientTransform="translate(453.1 412.15) rotate(-142.59)" gradientUnits="userSpaceOnUse">
+      <stop offset=".73" stop-color="#fff" stop-opacity="0"/>
+      <stop offset=".78" stop-color="#d3d3d3" stop-opacity=".18"/>
+      <stop offset=".86" stop-color="#979797" stop-opacity=".42"/>
+      <stop offset=".94" stop-color="#727272" stop-opacity=".57"/>
+      <stop offset="1" stop-color="#666" stop-opacity=".62"/>
+    </radialGradient>
+    <linearGradient id="linear-gradient-14" x1="120.17" y1="66.95" x2="120.17" y2="179.62" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#606b82"/>
+      <stop offset="1" stop-color="#323849"/>
+    </linearGradient>
+    <linearGradient id="Degradado_sin_nombre_149" data-name="Degradado sin nombre 149" x1="155.73" y1="65.41" x2="155.73" y2="138.92" gradientTransform="translate(275.9 252.08) rotate(-180)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff"/>
+      <stop offset=".16" stop-color="#fff" stop-opacity=".76"/>
+      <stop offset=".32" stop-color="#fff" stop-opacity=".53"/>
+      <stop offset=".49" stop-color="#fff" stop-opacity=".34"/>
+      <stop offset=".64" stop-color="#fff" stop-opacity=".19"/>
+      <stop offset=".78" stop-color="#fff" stop-opacity=".09"/>
+      <stop offset=".9" stop-color="#fff" stop-opacity=".02"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="linear-gradient-15" x1="62.83" y1="120.17" x2="177.5" y2="120.17" xlink:href="#linear-gradient-13"/>
+    <radialGradient id="Degradado_sin_nombre_3" data-name="Degradado sin nombre 3" cx="155.73" cy="140.1" fx="155.73" fy="140.1" r="28.41" gradientTransform="translate(275.9 281.65) rotate(-180) scale(1 1.27)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#494949" stop-opacity=".9"/>
+      <stop offset=".31" stop-color="#505050" stop-opacity=".86"/>
+      <stop offset=".52" stop-color="#6a6a6a" stop-opacity=".74"/>
+      <stop offset=".71" stop-color="#959595" stop-opacity=".52"/>
+      <stop offset=".88" stop-color="#d1d1d1" stop-opacity=".22"/>
+      <stop offset=".98" stop-color="#fff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="linear-gradient-16" x1="97.17" y1="120.83" x2="144.5" y2="120.83" gradientTransform="translate(213.14 -22.98) rotate(77.69)" xlink:href="#linear-gradient-13"/>
+    <radialGradient id="Degradado_sin_nombre_3-2" data-name="Degradado sin nombre 3" cx="153.67" cy="136.18" fx="153.67" fy="136.18" r="14.55" gradientTransform="translate(293.05 276.57) rotate(-180) scale(1.12 1.2)" xlink:href="#Degradado_sin_nombre_3"/>
+    <linearGradient id="linear-gradient-17" x1="155.06" y1="145.75" x2="155.06" y2="117.41" gradientTransform="translate(275.9 252.08) rotate(-180)" xlink:href="#linear-gradient-13"/>
+    <radialGradient id="Degradado_sin_nombre_15" data-name="Degradado sin nombre 15" cx="155.06" cy="131.25" fx="155.06" fy="131.25" r="10.17" gradientTransform="translate(25.6 300.28) rotate(-102.29)" gradientUnits="userSpaceOnUse">
+      <stop offset=".61" stop-color="#fff" stop-opacity="0"/>
+      <stop offset=".68" stop-color="#d3d3d3" stop-opacity=".18"/>
+      <stop offset=".8" stop-color="#979797" stop-opacity=".42"/>
+      <stop offset=".91" stop-color="#727272" stop-opacity=".57"/>
+      <stop offset="1" stop-color="#666" stop-opacity=".62"/>
+    </radialGradient>
+    <filter id="drop-shadow-1" filterUnits="userSpaceOnUse">
+      <feOffset dx="2" dy="2"/>
+      <feGaussianBlur result="blur" stdDeviation="1"/>
+      <feFlood flood-color="#000" flood-opacity=".75"/>
+      <feComposite in2="blur" operator="in"/>
+      <feComposite in="SourceGraphic"/>
+    </filter>
+    <filter id="drop-shadow-2" filterUnits="userSpaceOnUse">
+      <feOffset dx="2" dy="2"/>
+      <feGaussianBlur result="blur-2" stdDeviation="1"/>
+      <feFlood flood-color="#000" flood-opacity=".75"/>
+      <feComposite in2="blur-2" operator="in"/>
+      <feComposite in="SourceGraphic"/>
+    </filter>
+    <filter id="drop-shadow-3" filterUnits="userSpaceOnUse">
+      <feOffset dx="2" dy="2"/>
+      <feGaussianBlur result="blur-3" stdDeviation="1"/>
+      <feFlood flood-color="#000" flood-opacity=".75"/>
+      <feComposite in2="blur-3" operator="in"/>
+      <feComposite in="SourceGraphic"/>
+    </filter>
+    <filter id="drop-shadow-4" filterUnits="userSpaceOnUse">
+      <feOffset dx="2" dy="2"/>
+      <feGaussianBlur result="blur-4" stdDeviation="1"/>
+      <feFlood flood-color="#000" flood-opacity=".75"/>
+      <feComposite in2="blur-4" operator="in"/>
+      <feComposite in="SourceGraphic"/>
+    </filter>
+    <filter id="drop-shadow-5" filterUnits="userSpaceOnUse">
+      <feOffset dx="2" dy="2"/>
+      <feGaussianBlur result="blur-5" stdDeviation="1"/>
+      <feFlood flood-color="#000" flood-opacity=".75"/>
+      <feComposite in2="blur-5" operator="in"/>
+      <feComposite in="SourceGraphic"/>
+    </filter>
+    <filter id="drop-shadow-6" filterUnits="userSpaceOnUse">
+      <feOffset dx="2" dy="2"/>
+      <feGaussianBlur result="blur-6" stdDeviation="1"/>
+      <feFlood flood-color="#000" flood-opacity=".75"/>
+      <feComposite in2="blur-6" operator="in"/>
+      <feComposite in="SourceGraphic"/>
+    </filter>
+    <filter id="drop-shadow-7" filterUnits="userSpaceOnUse">
+      <feOffset dx="2" dy="2"/>
+      <feGaussianBlur result="blur-7" stdDeviation="1"/>
+      <feFlood flood-color="#000" flood-opacity=".75"/>
+      <feComposite in2="blur-7" operator="in"/>
+      <feComposite in="SourceGraphic"/>
+    </filter>
+    <filter id="drop-shadow-8" filterUnits="userSpaceOnUse">
+      <feOffset dx="2" dy="2"/>
+      <feGaussianBlur result="blur-8" stdDeviation="1"/>
+      <feFlood flood-color="#000" flood-opacity=".75"/>
+      <feComposite in2="blur-8" operator="in"/>
+      <feComposite in="SourceGraphic"/>
+    </filter>
+    <filter id="drop-shadow-9" filterUnits="userSpaceOnUse">
+      <feOffset dx="2" dy="2"/>
+      <feGaussianBlur result="blur-9" stdDeviation="1"/>
+      <feFlood flood-color="#000" flood-opacity=".75"/>
+      <feComposite in2="blur-9" operator="in"/>
+      <feComposite in="SourceGraphic"/>
+    </filter>
+    <filter id="drop-shadow-10" filterUnits="userSpaceOnUse">
+      <feOffset dx="2" dy="2"/>
+      <feGaussianBlur result="blur-10" stdDeviation="1"/>
+      <feFlood flood-color="#000" flood-opacity=".75"/>
+      <feComposite in2="blur-10" operator="in"/>
+      <feComposite in="SourceGraphic"/>
+    </filter>
+    <filter id="drop-shadow-11" filterUnits="userSpaceOnUse">
+      <feOffset dx="2" dy="2"/>
+      <feGaussianBlur result="blur-11" stdDeviation="1"/>
+      <feFlood flood-color="#000" flood-opacity=".75"/>
+      <feComposite in2="blur-11" operator="in"/>
+      <feComposite in="SourceGraphic"/>
+    </filter>
+    <filter id="drop-shadow-12" filterUnits="userSpaceOnUse">
+      <feOffset dx="2" dy="2"/>
+      <feGaussianBlur result="blur-12" stdDeviation="1"/>
+      <feFlood flood-color="#000" flood-opacity=".75"/>
+      <feComposite in2="blur-12" operator="in"/>
+      <feComposite in="SourceGraphic"/>
+    </filter>
+  </defs>
+  <g class="cls-25">
+    <g id="Layer_2" data-name="Layer 2">
+      <g id="Layer_1-2" data-name="Layer 1">
+        <circle class="cls-38" cx="120.17" cy="120.17" r="119.17"/>
+        <g>
+          <path class="cls-37" d="M120.63,120.69l-59.37,102.83c17.48,10.06,37.75,15.82,59.37,15.82v-118.64h0Z"/>
+          <path class="cls-14" d="M1.47,120.69c.09,21.67,5.97,41.98,16.18,59.46l102.98-59.46H1.47Z"/>
+          <path class="cls-23" d="M120.63,120.69l59.37,102.82c18.05-10.39,33.12-25.38,43.62-43.37l-102.98-59.46h0Z"/>
+          <path class="cls-22" d="M60.81,17.08c-18.11,10.53-33.2,25.7-43.63,43.88l103.44,59.72L60.81,17.08Z"/>
+          <path class="cls-24" d="M180.44,17.08C162.86,6.86,142.43,1,120.63,1v119.69s59.82-103.61,59.82-103.61Z"/>
+          <path class="cls-33" d="M120.63,120.69h119.16c0-.18,0-.35,0-.52,0-21.55-5.72-41.76-15.72-59.2l-103.44,59.72h0Z"/>
+        </g>
+        <g>
+          <path class="cls-30" d="M120.63,121.36l-102.98,59.46c10.5,17.98,25.57,32.97,43.62,43.37l59.37-102.83h0Z"/>
+          <path class="cls-26" d="M120.63,121.36v118.64c21.62,0,41.89-5.76,59.37-15.82l-59.37-102.82h0Z"/>
+          <path class="cls-31" d="M120.63,1.67c-21.8,0-42.24,5.86-59.82,16.08l59.82,103.61V1.67Z"/>
+          <path class="cls-20" d="M1.47,121.36h119.16s0,0,0,0L17.18,61.64C7.18,79.08,1.46,99.29,1.46,120.84c0,.18,0,.35,0,.52Z"/>
+          <path class="cls-32" d="M223.61,180.82c10.2-17.48,16.08-37.78,16.18-59.46h-119.16s102.98,59.46,102.98,59.46Z"/>
+          <path class="cls-21" d="M224.07,61.64c-10.43-18.18-25.51-33.35-43.63-43.88l-59.82,103.61,103.44-59.72Z"/>
+        </g>
+        <g>
+          <circle class="cls-34" cx="120.17" cy="120.17" r="119.17"/>
+          <path class="cls-16" d="M72.22,182.59c34.58,26.45,84.06,19.86,110.51-14.73,26.45-34.58,19.86-84.06-14.73-110.51-34.58-26.45-84.06-19.86-110.51,14.73-26.45,34.58-19.86,84.06,14.73,110.51Z"/>
+        </g>
+        <g>
+          <circle class="cls-28" cx="120.17" cy="120.17" r="56.33"/>
+          <path class="cls-27" d="M64.07,125.17c2.54,28.73,26.72,51.33,56.1,51.33,29.38,0,53.56-22.61,56.1-51.33h-112.2Z"/>
+          <circle class="cls-35" cx="120.17" cy="120.17" r="56.33"/>
+          <ellipse class="cls-17" cx="120.17" cy="104.38" rx="30.25" ry="38.71"/>
+          <circle class="cls-36" cx="120.83" cy="120.83" r="23.67" transform="translate(-22.98 213.14) rotate(-77.69)"/>
+          <ellipse class="cls-18" cx="120.79" cy="113.67" rx="17.38" ry="18.75"/>
+          <circle class="cls-29" cx="120.83" cy="120.83" r="15"/>
+          <circle class="cls-15" cx="120.83" cy="120.83" r="10.17" transform="translate(-22.95 213.18) rotate(-77.71)"/>
+          <circle class="cls-19" cx="120.83" cy="120.83" r="10.17" transform="translate(-22.95 213.18) rotate(-77.71)"/>
+        </g>
+        <text class="cls-1" transform="translate(79.82 44.38) rotate(-21.42)"><tspan x="0" y="0">1</tspan></text>
+        <text class="cls-3" transform="translate(96.58 37.68) rotate(-9.26)"><tspan x="0" y="0">0</tspan></text>
+        <text class="cls-12" transform="translate(133.51 35.66) rotate(15.62)"><tspan x="0" y="0">6</tspan></text>
+        <text class="cls-6" transform="translate(165.97 48.14) rotate(39.05)"><tspan x="0" y="0">1</tspan></text>
+        <text class="cls-3" transform="translate(180.07 59.43) rotate(51.21)"><tspan x="0" y="0">2</tspan></text>
+        <text class="cls-9" transform="translate(200.15 90.94) rotate(76.36)"><tspan x="0" y="0">2</tspan></text>
+        <text class="cls-13" transform="translate(204.28 133.31) rotate(105.14)"><tspan x="0" y="0">8</tspan></text>
+        <text class="cls-2" transform="translate(186.77 173.36) rotate(134.72)"><tspan x="0" y="0">7</tspan></text>
+        <text class="cls-5" transform="translate(152.04 199.44) rotate(164.1)"><tspan x="0" y="0">3</tspan></text>
+        <text class="cls-11" transform="translate(116.53 205.74) rotate(-171.58)"><tspan x="0" y="0">1</tspan></text>
+        <text class="cls-3" transform="translate(98.65 203.2) rotate(-159.42)"><tspan x="0" y="0">1</tspan></text>
+        <text class="cls-8" transform="translate(66.39 187.2) rotate(-135.21)"><tspan x="0" y="0">1</tspan></text>
+        <text class="cls-7" transform="translate(39.96 151.47) rotate(-105.13)"><tspan x="0" y="0">9</tspan></text>
+        <text class="cls-4" transform="translate(34.64 110.03) rotate(-76.89)"><tspan x="0" y="0">5</tspan></text>
+        <text class="cls-10" transform="translate(51.33 68.56) rotate(-46.63)"><tspan x="0" y="0">4</tspan></text>
+      </g>
+    </g>
+  </g>
+</svg>

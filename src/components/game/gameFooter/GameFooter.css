@@ -1,0 +1,97 @@
+.game_footer {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  position: fixed;
+  bottom: 0; /* Align to the very bottom */
+  left: 0;
+  /* z-index: 1000; */
+}
+
+.bet_coins_container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between; /* Important: Action buttons at ends */
+  background: #514a4a;
+  width: 100%;
+  max-width: 360px;
+  height: 64px;
+  padding: 0 15px;
+  border-top-left-radius: 36px;
+  border-top-right-radius: 36px;
+  border-top: 2px solid rgba(255, 255, 255, 0.2);
+  border-left: 2px solid rgba(255, 255, 255, 0.1);
+  border-right: 2px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0px -4px 10px rgba(0, 0, 0, 0.3);
+}
+
+.chips_wrapper {
+  display: flex;
+  align-items: center;
+  gap: 8px; /* Balanced spacing */
+  flex-grow: 1;
+  justify-content: center;
+}
+
+.footer_action_btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  min-width: 45px;
+  transition: transform 0.1s ease;
+}
+
+.footer_action_btn:active {
+  transform: scale(0.9);
+}
+
+.action_text {
+  color: #ffffff;
+  text-transform: uppercase;
+  font-size: 9px;
+  font-weight: 700;
+  margin-top: 2px;
+}
+
+.single_coin {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.amt_chip {
+  color: #000;
+  position: absolute;
+  font-size: 10px;
+  font-weight: 900;
+  pointer-events: none;
+}
+
+.amount-active {
+  transform: scale(1.15) translateY(-8px);
+  filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.4));
+  z-index: 2;
+}
+
+.amount-inactive {
+  transform: scale(0.9);
+  opacity: 0.85;
+}
+
+/* For smaller mobile screens */
+@media (max-width: 350px) {
+  .bet_coins_container {
+    padding: 0 10px;
+    height: 58px;
+  }
+  .chips_wrapper {
+    gap: 4px;
+  }
+  .action_text {
+    font-size: 8px;
+  }
+}

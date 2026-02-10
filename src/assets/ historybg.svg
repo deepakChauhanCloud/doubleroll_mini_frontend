@@ -1,0 +1,42 @@
+<svg width="436" height="211" viewBox="0 0 436 211" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect width="436" height="211" rx="12" fill="#403C3C"/>
+<rect x="1.5" y="1.5" width="433" height="208" rx="10.5" stroke="white" stroke-opacity="0.1" stroke-width="3"/>
+<g clip-path="url(#clip0_8_3022)">
+<g clip-path="url(#clip1_8_3022)" filter="url(#filter0_f_8_3022)">
+<path d="M97.3938 47.4997C12.1721 45.0734 -49.6579 16.0215 -8.80821 -0.528568C30.0824 -11.5214 69.9559 -5.03948 89.5239 -1.86821C110.921 1.59935 208.711 22.9645 153.914 19.3764C44.2223 15.6393 116.33 47.2418 97.3938 47.4997Z" fill="url(#paint0_linear_8_3022)" fill-opacity="0.86"/>
+</g>
+<g clip-path="url(#clip2_8_3022)" filter="url(#filter1_f_8_3022)">
+<path d="M473.545 148.782C473.545 166.041 489.448 188.821 429.926 188.821C302.571 213.561 122.363 191.425 283.468 156.595C354.787 115.254 306.249 100.605 365.771 100.605C425.295 100.605 473.545 131.523 473.545 148.782Z" fill="url(#paint1_linear_8_3022)" fill-opacity="0.36"/>
+</g>
+</g>
+<path d="M3 44L433 44" stroke="white" stroke-opacity="0.1" stroke-width="3"/>
+<defs>
+<filter id="filter0_f_8_3022" x="-114" y="-93" width="387" height="243.143" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="36.5" result="effect1_foregroundBlur_8_3022"/>
+</filter>
+<filter id="filter1_f_8_3022" x="89" y="4" width="469" height="326" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="42" result="effect1_foregroundBlur_8_3022"/>
+</filter>
+<linearGradient id="paint0_linear_8_3022" x1="196.133" y1="17.9044" x2="-23.1654" y2="67.5658" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FD5E67"/>
+<stop offset="1" stop-color="#F5779D"/>
+</linearGradient>
+<linearGradient id="paint1_linear_8_3022" x1="279.937" y1="117.532" x2="359.594" y2="277.924" gradientUnits="userSpaceOnUse">
+<stop stop-color="#92F8E9"/>
+<stop offset="1" stop-color="#03E09A"/>
+</linearGradient>
+<clipPath id="clip0_8_3022">
+<rect width="436" height="211" rx="12" fill="white"/>
+</clipPath>
+<clipPath id="clip1_8_3022">
+<rect width="241" height="97.1423" fill="white" transform="translate(-41 -20)"/>
+</clipPath>
+<clipPath id="clip2_8_3022">
+<rect width="301" height="158" fill="white" transform="translate(173 88)"/>
+</clipPath>
+</defs>
+</svg>

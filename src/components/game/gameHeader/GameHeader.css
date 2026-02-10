@@ -1,0 +1,114 @@
+.header_container {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.game_header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  padding: 0 10px;
+  height: 30px;
+}
+
+.center_g_part {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  /* Use your timer icon as background for the clock area specifically */
+  /* background: linear-gradient(90deg, transparent 0%, #f7d383 20%, #f7d383 80%, transparent 100%);
+   */
+   background-image: url('../../../assets/timericon.svg');
+  background-repeat: no-repeat;
+  background-position: center;
+  height: 50px;
+  position: relative;
+  /* margin: 0 10px; */
+}
+
+.info_row {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  width: 100%;
+  max-width: 400px;
+}
+.hameburger_menu {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  align-items: center;
+}
+.hisRul {
+font-family: Poppins;
+font-weight: 500;
+font-style: Medium;
+font-size: 12px;
+line-height: 100%;
+letter-spacing: 0px;
+text-align: center;
+text-transform: capitalize;
+}
+.rules_icon {
+  flex-direction: column;
+  gap: 4px;
+  display: flex;
+  align-items: center;
+}
+/* Positioning the clock over the center of the bar */
+.center_g_part .RadialProgress {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  /* Ensure this sits on top of timericon.svg if used */
+}
+
+.label {
+  color: #000;
+  font-size: 12px;
+  font-weight: 800;
+  margin-right: 5px;
+}
+
+.value {
+  color: #000;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.instruction_text {
+  font-size: 16px;
+  font-weight: 700;
+  color: #000;
+  margin-top: 10px;
+  /* letter-spacing: 1px; */
+  text-transform: uppercase;
+}
+
+.side_part {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 60px;
+}
+
+/* Media Queries for Mobile */
+@media (max-width: 480px) {
+  .instruction_text {
+    font-size: 16px;
+  }
+  .label {
+    font-size: 10px;
+  }
+  .value {
+    font-size: 12px;
+  }
+  .game_header {
+    height: 30px;
+  }
+}
