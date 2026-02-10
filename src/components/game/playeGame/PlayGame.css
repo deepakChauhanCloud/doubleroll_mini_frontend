@@ -4,6 +4,7 @@
   flex-direction: column;
   align-items: center;
   padding: 10px;
+  height: 100%;
 }
 
 .bet-grid {
@@ -131,23 +132,6 @@
 /* Baki Rectangles aur Button CSS same rahega... */
 
 
-.NewRoundOverlays-mob {
-  align-items: center;
-  -webkit-animation: scale-up-center 0.4s cubic-bezier(0.39, 0.575, 0.565, 1)
-    both;
-  animation: scale-up-center 0.4s cubic-bezier(0.39, 0.575, 0.565, 1) both;
-  background-color: rgba(0, 0, 0, 0.729);
-  bottom: 0;
-  display: flex;
-  height: 100%;
-  max-height: 400px;
-  top: 0;
-  /* border-radius: 6px; */
-  justify-content: center;
-  position: absolute;
-  width: 100%;
-  z-index: 5;
-}
 
 
 

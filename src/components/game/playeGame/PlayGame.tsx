@@ -9,7 +9,7 @@ import { formatNumber, getButtonIcon } from "../../../utils/helper";
 import { icon } from "../../../utils/icon";
 
 const PlayGame: React.FC = () => {
-  const { info, gameStatus, roundInfo, socket, prvResults, cardResult } = useSocketContext();
+  const { info, gameStatus, roundInfo, socket, prvResults, cardResult, setPrvResults } = useSocketContext();
   const [newRoundStart, setNewRoundStart] = useState<boolean>(false);
   const [winnerColor, setWinnerColor] = useState<string | null>(null);
 
@@ -21,46 +21,53 @@ const PlayGame: React.FC = () => {
 
   const betMapping: Record<string, number> = { r: 0, n: 1, a: 2 };
 
-  // 1. Logic to determine winner color based on cardResult
+  // Color logic mapping
+  const getRectClass = (num: number) => {
+    if (num === 0) return "rect-green";
+    const redNumbers = [1, 2, 3, 4, 5, 6, 7]; 
+    return redNumbers.includes(num) ? "rect-red" : "rect-black";
+  };
+
+  // Set Winner Button Highlight
   useEffect(() => {
     if (cardResult !== null) {
       const num = Number(cardResult);
-      if (num === 0) {
-        setWinnerColor("n"); // Green
-      } else {
-        // Red numbers based on standard roulette/your wheel data
-        const redNumbers = [1, 2, 3, 5, 6, 7, 9, 12, 14, 16, 18, 19, 21, 23, 25, 27, 30, 32, 34, 36];
-        setWinnerColor(redNumbers.includes(num) ? "r" : "a"); // r=Red, a=Black
+      if (num === 0) setWinnerColor("n");
+      else {
+        const redNumbers = [1, 2, 3, 4, 5, 6, 7];
+        setWinnerColor(redNumbers.includes(num) ? "r" : "a");
       }
-    } else {
-      setWinnerColor(null);
     }
   }, [cardResult]);
 
-  // 2. Main Game Status Effect
+  // Handle Game States and Push/Pop History
   useEffect(() => {
     if (gameStatus === "ENDED") {
-      // Cleanup data for next round
+      // Push New Result to History (at the start)
+      if (cardResult !== null) {
+        setPrvResults((prev: any[]) => {
+          const newList = [cardResult, ...prev];
+          return newList.slice(0, 7); // Always keep only 7
+        });
+      }
+
+      // Reset betting UI
       setBetsState(JSON.parse(JSON.stringify(initialBetsState)));
       setAllBetsTotal(0);
       setBetHistory([]);
       setTimeProgress(false);
 
-      // --- TIMING LOGIC ---
-      // Wait for 3 seconds (let winner highlight show first)
-      const showOverlayTimer = setTimeout(() => {
+      // New Round Overlay Logic
+      const showTimer = setTimeout(() => {
         setNewRoundStart(true);
-
-        // Hide overlay after another 3 seconds (Total 6s after ENDED)
-        const hideOverlayTimer = setTimeout(() => {
+        const hideTimer = setTimeout(() => {
           setNewRoundStart(false);
-          setWinnerColor(null); // Stop highlighting winner
+          setWinnerColor(null);
         }, 3000);
+        return () => clearTimeout(hideTimer);
+      }, 2000); 
 
-        return () => clearTimeout(hideOverlayTimer);
-      }, 3000); // 3 Second Delay as requested
-
-      return () => clearTimeout(showOverlayTimer);
+      return () => clearTimeout(showTimer);
     }
 
     if (gameStatus === "STARTING" || gameStatus === "START") {
@@ -69,6 +76,7 @@ const PlayGame: React.FC = () => {
       setWinnerColor(null);
     }
 
+    // Emit bets to socket when processing
     if (gameStatus === "PROCESSING") {
       const activeBets = Object.entries(betsState)
         .filter(([_, value]: any) => value.total > 0)
@@ -78,42 +86,28 @@ const PlayGame: React.FC = () => {
         socket.emit("message", `BT:${roundInfo?.id}:${activeBets.join(",")}`);
       }
     }
-  }, [gameStatus, socket, roundInfo?.id]);
+  }, [gameStatus, cardResult]);
 
   const handleBet = (team: TeamKey) => {
     if (newRoundStart || (gameStatus !== "STARTING" && gameStatus !== "START")) return;
-
     const currentBalance = Number(info?.balance);
     if (betAmount > currentBalance || (allBetsTotal + betAmount) > currentBalance) {
       setBalancePopup(true);
       return;
     }
-
     if (sound) playChipSound();
-
     setBetsState((prev: any) => ({
       ...prev,
       [team]: { ...prev[team], total: prev[team].total + betAmount }
     }));
-
     setAllBetsTotal((prev: number) => prev + betAmount);
     setBetHistory((prev: any) => [...prev, { team, amount: betAmount }]);
-  };
-
-  const getRectClass = (num: number) => {
-    if (num === 0) return "rect-green";
-    const redNumbers = [1, 3, 5, 7, 9, 12, 14, 16, 18, 19, 21, 23, 25, 27, 30, 32, 34, 36];
-    return redNumbers.includes(num) ? "rect-red" : "rect-black";
   };
 
   return (
     <div className="bet_panel">
       <div className="bet-grid">
-        {/* BLACK BUTTON */}
-        <button 
-          className={`bet-button btn-black ${winnerColor === "a" ? "win-odds-btn" : ""}`} 
-          onClick={() => handleBet("a")}
-        >
+        <button className={`bet-button btn-black ${winnerColor === "a" ? "win-odds-btn" : ""}`} onClick={() => handleBet("a")}>
           <div className="btn-circle-indicator"></div>
           <span className="multiplier-text">x2</span>
           {betsState.a.total > 0 && (
@@ -123,11 +117,7 @@ const PlayGame: React.FC = () => {
           )}
         </button>
 
-        {/* GREEN BUTTON */}
-        <button 
-          className={`bet-button btn-green ${winnerColor === "n" ? "win-odds-btn" : ""}`} 
-          onClick={() => handleBet("n")}
-        >
+        <button className={`bet-button btn-green ${winnerColor === "n" ? "win-odds-btn" : ""}`} onClick={() => handleBet("n")}>
           <div className="btn-circle-indicator"></div>
           <span className="multiplier-text">x14</span>
           {betsState.n.total > 0 && (
@@ -137,11 +127,7 @@ const PlayGame: React.FC = () => {
           )}
         </button>
 
-        {/* RED BUTTON */}
-        <button 
-          className={`bet-button btn-red ${winnerColor === "r" ? "win-odds-btn" : ""}`} 
-          onClick={() => handleBet("r")}
-        >
+        <button className={`bet-button btn-red ${winnerColor === "r" ? "win-odds-btn" : ""}`} onClick={() => handleBet("r")}>
           <div className="btn-circle-indicator"></div>
           <span className="multiplier-text">x2</span>
           {betsState.r.total > 0 && (
@@ -152,16 +138,17 @@ const PlayGame: React.FC = () => {
         </button>
       </div>
 
+      {/* History UI - Shows exactly 7 values */}
       <div className="history_footer_wrapper">
         <div className="game-history-container">
-          {prvResults?.slice(0, 8).map((res: any, index: number) => (
-            <div key={index} className={`history-rect ${getRectClass(Number(res))}`} />
+          {prvResults?.slice(0, 7).map((res: any, index: number) => (
+            <div key={`${index}-${res}`} className={`history-rect ${getRectClass(Number(res))}`} />
           ))}
         </div>
       </div>
 
       {newRoundStart && (
-        <div className="NewRoundOverlays-mob">
+        <div className="modal-backdrop-history">
           <img src={icon?.newRound} alt="NewRound" className="NewRoundImage" />
         </div>
       )}

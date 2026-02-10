@@ -75,3 +75,43 @@
     }
   }
   
+
+  @media (max-width: 480px) {
+  /* ... aapka baaki code ... */
+
+  .toast-container {
+    /* Existing code mein ye change karein */
+    display: flex;
+    flex-direction: column-reverse; /* Image niche, Text upar */
+    align-items: center; /* Horizontally center */
+    justify-content: center;
+    gap: 4px; /* Text aur Image ke beech ki doori */
+    padding: 6px 12px;
+    min-height: 40px; /* Height thodi badhayi kyunki ab do lines hain */
+  }
+
+  .network-toast-vertical span {
+    text-align: center;
+    white-space: nowrap;
+    font-size: 10px;
+    letter-spacing: 0.5px;
+  }
+
+  .network-icon {
+    width: 100px; /* Aapki line icon ka size */
+    height: auto;
+    margin-bottom: 2px;
+  }
+
+  .toast-center {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: fixed; /* Absolute se fixed kiya taaki screen pe sahi dikhe */
+    text-transform: uppercase;
+    top: 10px; /* Screen ke top se gap */
+    left: 0;
+    z-index: 9999;
+  }
+}

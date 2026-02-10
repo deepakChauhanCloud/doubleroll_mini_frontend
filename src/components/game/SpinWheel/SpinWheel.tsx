@@ -17,64 +17,74 @@ const colorData = [
 const SpinWheel: React.FC = () => {
   const { gameStatus, cardResult } = useSocketContext();
   const [animate, setAnimate] = useState("static");
+  const [winningIndex, setWinningIndex] = useState<number | null>(null);
 
   useEffect(() => {
-    // result string aur Result object handle karne ke liye normalize kiya
     const isResult = gameStatus?.toLowerCase() === "result";
 
     if (isResult && cardResult !== null) {
       const matchedIndex = colorData.findIndex(item => item.number === Number(cardResult));
       
       if (matchedIndex !== -1) {
-        const itemWidth = 70; 
+        // Calculation based on 96px width + 10px gap = 106px
+        const itemWidth = 106; 
         const containerWidth = 480; 
         const centerOffset = (containerWidth / 2) - (itemWidth / 2);
         
-        // Loops + Index - centering
         const stopPosition = (colorData.length * 15 + matchedIndex) * itemWidth - centerOffset;
         
         document.documentElement.style.setProperty("--endPos", `-${stopPosition}px`);
         setAnimate("static");
-        setTimeout(() => setAnimate("animate"), 50);
+        setWinningIndex(null);
+
+        setTimeout(() => {
+          setAnimate("animate");
+          // Winner pop-up trigger after 6s animation
+          setTimeout(() => {
+            setWinningIndex(matchedIndex);
+          }, 6000); 
+        }, 50);
       }
     } else {
         setAnimate("static");
+        setWinningIndex(null);
     }
   }, [gameStatus, cardResult]);
 
   return (
     <div className="modal-backdrop-history">
       <div className="wheel-main-wrapper">
-        
         <div className="custom-wheel-container">
-          {/* Rolling status text overlay on wheel */}
-          {animate === "animate" && (
+          {animate === "animate" && winningIndex === null && (
             <div className="rolling-status-overlay">
                <span>ROLLING...</span>
             </div>
           )}
 
           <div className="roulette_overflow_box">
-            {/* Side Fades */}
             <div className="side-fade fade-left"></div>
             <div className="side-fade fade-right"></div>
 
             <div className={`game-roulette__brum ${animate}`}>
               {Array.from({ length: 35 }).flatMap((_, idx) =>
-                colorData.map((item, i) => (
-                  <div key={`${idx}-${i}`} className={`game-roulette__item item-${item.color}`}>
-                    <span>{item.number}</span>
-                  </div>
-                ))
+                colorData.map((item, i) => {
+                  const isWinner = idx === 15 && i === winningIndex;
+                  return (
+                    <div 
+                      key={`${idx}-${i}`} 
+                      className={`game-roulette__item item-${item.color} ${isWinner ? "winner-pop" : ""}`}
+                    >
+                      <span>{item.number}</span>
+                    </div>
+                  );
+                })
               )}
             </div>
           </div>
 
-          {/* Pointer - Placed Downside */}
           <div className="pointer-bottom-wrapper">
              <img src={icon?.pointerIcon} alt="Pointer" className="pointer_img" />
           </div>
-
         </div>
       </div>
     </div>

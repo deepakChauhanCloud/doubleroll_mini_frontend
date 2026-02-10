@@ -15,7 +15,7 @@ const BetHistory: React.FC = () => {
     setLoading(true);
     try {
       const res = await getCaller(
-        `roullete_game/bet-history?user_id=${info?.user_id}&operator_id=${info?.operator_id}&limit=10`
+        `double_roll/bet-history?user_id=${info?.user_id}&operator_id=${info?.operator_id}&limit=10`
       );
       const newMyBet = res?.data;
       setMyBetData(newMyBet);

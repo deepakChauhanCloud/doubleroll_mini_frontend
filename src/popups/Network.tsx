@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import { icon } from "../utils/icon";
 
 interface NetworkInformation extends EventTarget {
   readonly downlink: number;
@@ -58,6 +59,7 @@ const Network: React.FC = () => {
       {isSlowNetwork && (
         <div className="toast-center">
           <div className="toast-container red-toast">
+            {/* <img src={icon.RedLine} alt=""/> */}
             Low Internet Connection
           </div>
         </div>

@@ -1,7 +1,7 @@
 .menu_model {
   width: 160px;
   height: 124px;
-  background: rgba(31, 36, 50, 1);
+ background-color: rgba(0, 0, 0, 0.729);
   position: absolute;
   top: 2.4rem;
   border-radius: 8px;

@@ -4,57 +4,90 @@
   left: 0;
   width: 100%;
   height: 100%;
-  background-color: rgba(255, 255, 255, 0.2); 
+  background-color: rgba(0, 0, 0, 0.729);
   display: flex;
   align-items: center;
   justify-content: center;
   z-index: 999;
 }
 
-.wheel-main-wrapper {
-  position: relative;
-  /* top: 101px; */ /* Agar exact 101px top chahiye toh isse enable karein */
-}
-
-/* --- YOUR PROVIDED CONTAINER SPECS --- */
 .custom-wheel-container {
   width: 480px;
-  height: 140px;
+  height: 150px;
   background: #FFFFFF;
   border-top: 2px solid #FCD56C;
   border-bottom: 2px solid #FCD56C;
-  opacity: 1;
   position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
-  overflow: visible; /* Pointer ko bahar dikhane ke liye visible rakha hai */
+  overflow: visible; 
 }
 
 .roulette_overflow_box {
   width: 100%;
-  height: 70px; /* Slider height */
+  height: 110px; 
   overflow: hidden;
   position: relative;
+  display: flex;
+  align-items: center;
 }
 
-/* ROLLING Text Overlay */
-.rolling-status-overlay {
-  position: absolute;
-  top: 10px;
-  left: 50%;
-  transform: translateX(-50%);
+.game-roulette__brum {
+  display: flex;
+  align-items: center;
+  gap: 10px; /* Space between boxes */
+  padding: 0 10px;
+}
+
+.game-roulette__brum.animate {
+  transition: transform 6s cubic-bezier(0.1, 0.7, 0.1, 1);
+  transform: translateX(var(--endPos));
+}
+
+.game-roulette__item {
+  /* Dimensions as requested */
+  min-width: 96px;
+  height: 61px;
+  
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 28px;
+  font-weight: 900;
+  color: #fff;
+  border-radius: 8px;
+  border: 2px solid rgba(255, 255, 255, 0.1);
+  transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* Gradients as requested */
+.item-green { 
+  background: linear-gradient(180deg, #209784 0%, #1BBA9F 100%); 
+}
+.item-red { 
+  background: linear-gradient(180deg, #E63943 0%, #EC4E57 100%); 
+}
+.item-black { 
+  background: linear-gradient(180deg, #292A2A 0%, #4A4B50 100%); 
+}
+
+/* Winner Effect */
+.winner-pop {
   z-index: 100;
-  font-weight: 700;
-  font-size: 16px;
-  color: #000;
-  /* letter-spacing: 2px; */
+  animation: result-pop 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+  border: 2px solid #fff !important;
 }
 
-/* --- POINTER DOWNSIDE --- */
+@keyframes result-pop {
+  0% { transform: scale(1); }
+  100% { transform: scale(1.25); filter: brightness(1.1); }
+}
+
 .pointer-bottom-wrapper {
   position: absolute;
-  bottom: -1px; /* Adjusting below the wheel border */
+  bottom: -1px;
   left: 50%;
   transform: translateX(-50%);
   z-index: 110;
@@ -63,8 +96,6 @@
 .pointer_img {
   width: 40px;
   height: auto;
-  /* Rotate 180 if your icon points down, to make it point UP to the numbers */
-  /* transform: rotate(180deg); */
 }
 
 .side-fade {
@@ -77,28 +108,13 @@
 .fade-left { left: 0; background: linear-gradient(to right, #FFFFFF, transparent); }
 .fade-right { right: 0; background: linear-gradient(to left, #FFFFFF, transparent); }
 
-.game-roulette__brum {
-  display: flex;
-  align-items: center;
+.rolling-status-overlay {
+  position: absolute;
+  top: 5px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 100;
+  font-weight: 700;
+  font-size: 14px;
+  color: #000;
 }
-
-.game-roulette__brum.animate {
-  transition: transform 6s cubic-bezier(0.1, 0.7, 0.1, 1);
-  transform: translateX(var(--endPos));
-}
-
-.game-roulette__item {
-  min-width: 70px;
-  height: 70px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  font-size: 32px;
-  font-weight: 900;
-  color: #fff;
-}
-
-/* Item Colors */
-.item-red { background: #e74c3c; }
-.item-black { background: #2c3e50; }
-.item-green { background: #27ae60; }

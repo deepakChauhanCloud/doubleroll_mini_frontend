@@ -2,8 +2,9 @@ import React from "react";
 import "./GameFooter.css";
 import { icon } from "../../../utils/icon";
 import { betDataList } from "../../../utils/helper";
-import { useHomeContext, type TeamKey, initialBetsState } from "../../../context/HomeConetx";
+// import { useHomeContext, type TeamKey, initialBetsState } from "../../../context/HomeContext";
 import { useSocketContext } from "../../../context/socket/SocketContext";
+import { initialBetsState, useHomeContext, type TeamKey } from "../../../context/HomeConetx";
 
 const GameFooter: React.FC = () => {
   const {
@@ -40,32 +41,31 @@ const GameFooter: React.FC = () => {
     const lastAction = betHistory[betHistory.length - 1];
     if (!lastAction) return;
 
-    const teamKey = lastAction.team as TeamKey;
+    // Extract team from the last action
+    const team = lastAction.team as TeamKey;
+    const amount = lastAction.amount;
 
     setBetsState((prev) => {
-      // Get bets for that specific team
-      const currentTeamBets = [...prev[teamKey].bets];
+      // Create a deep copy of the previous state
+      const newState = JSON.parse(JSON.stringify(prev));
       
-      if (currentTeamBets.length > 0) {
-        currentTeamBets.pop(); // Remove the last bet amount
+      // Update the specific team's bets and total
+      if (newState[team] && newState[team].bets) {
+        // Remove the last bet from the bets array
+        newState[team].bets.pop();
         
-        const newTeamTotal = currentTeamBets.reduce((sum, val) => sum + val, 0);
-        
-        const updatedState = {
-          ...prev,
-          [teamKey]: { bets: currentTeamBets, total: newTeamTotal }
-        };
-
-        // Recalculate global total from the updated state
-        const newGlobalTotal = (Object.keys(updatedState) as TeamKey[]).reduce(
-          (sum, key) => sum + (updatedState[key]?.total || 0),
-          0
-        );
-        
-        setAllBetsTotal(newGlobalTotal);
-        return updatedState;
+        // Recalculate the team's total
+        newState[team].total = newState[team].bets.reduce((sum: number, val: number) => sum + val, 0);
       }
-      return prev;
+      
+      // Recalculate global total from the updated state
+      const newGlobalTotal = (Object.keys(newState) as TeamKey[]).reduce(
+        (sum, key) => sum + (newState[key]?.total || 0),
+        0
+      );
+      
+      setAllBetsTotal(newGlobalTotal);
+      return newState;
     });
 
     // Remove the last item from history

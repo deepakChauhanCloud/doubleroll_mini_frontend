@@ -16,6 +16,7 @@ interface SocketContextProps {
   roundInfo: RoundInfo;
   cardResult: number | null;
   prvResults: any[];
+  setPrvResults: React.Dispatch<React.SetStateAction<any[]>>; 
   betPlaceSucc: boolean;
   setBetPlaceSucc: React.Dispatch<React.SetStateAction<boolean>>;
   winPopup: boolean;
@@ -56,7 +57,6 @@ export const SocketProvider: React.FC<{ children: ReactNode }> = ({ children }) 
   const [lastResult, setLastResult] = useState<string>("0.00");
   const [colorData, setColorData] = useState<any[]>([]);
   const [miliSecond, setMiliSecond] = useState<string>("00");
-    const [historyData, setHistoryData] = useState([]);
 
 
   const { setBetsState } = useHomeContext();
@@ -110,12 +110,16 @@ export const SocketProvider: React.FC<{ children: ReactNode }> = ({ children }) 
       } catch (e) { console.error(e); }
     };
 
-    const handleHistory = (data: any) => {
-      try {
-        const parsed = Array.isArray(data) ? data : JSON.parse(data);
-        setPrvResults(parsed);
-      } catch (e) { console.error(e); }
-    };
+const handleHistory = (data: any) => {
+  try {
+    const parsed = Array.isArray(data) ? data : JSON.parse(data);
+ 
+    const latestSeven = parsed.slice(-7).reverse(); 
+    setPrvResults(latestSeven);
+  } catch (e) { 
+    console.error("History parse error:", e); 
+  }
+};
 
     const handleSettlement = (data: any) => {
       setSettlementData(data);
@@ -146,7 +150,6 @@ export const SocketProvider: React.FC<{ children: ReactNode }> = ({ children }) 
       setErrorText(data);
       setErrorModel(true);
     });
-
     return () => {
       socketInstance.off("connect");
       socketInstance.off("disconnect");
@@ -169,6 +172,7 @@ export const SocketProvider: React.FC<{ children: ReactNode }> = ({ children }) 
     cardResult,
     prvResults,
     // setCardResult,
+    setPrvResults,
     betPlaceSucc,
     setBetPlaceSucc,
     winPopup,
