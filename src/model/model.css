@@ -255,3 +255,102 @@ letter-spacing: 0%;
   flex-direction: column;
   gap: 10px;
 }
+
+/* Z-Index aur Backdrop adjustments */
+.bet-history-z {
+  z-index: 102 !important;
+}
+
+/* Scrollable area fixes */
+.history-scroll {
+  max-height: 450px !important;
+  overflow-y: auto !important;
+  display: block !important; /* Table containers ke liye block ya flow zaroori hai */
+}
+
+/* Sticky Header styling */
+.sticky-header {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+
+.header-glassy {
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+}
+
+.sticky-header th {
+  padding: 10px;
+}
+
+/* Loader aur empty states styling */
+.loader-td {
+  height: 100px;
+  text-align: center;
+}
+
+.no-history-td {
+  height: 80px;
+  text-align: center;
+}
+
+/* Result Badges (Gradients) */
+.bet-on-badge {
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: bold;
+  display: inline-block;
+  min-width: 25px;
+  text-align: center;
+  border-bottom: 1px solid #fff;
+}
+
+.badge-red {
+  background: linear-gradient(140.26deg, #e12732 -29.29%, #f16069 129.55%);
+  color: white;
+}
+
+.badge-green {
+  background: linear-gradient(144.64deg, #26756a -37.72%, #17d1b0 125.87%);
+  color: white;
+}
+
+.badge-black {
+  background: linear-gradient(140.26deg, #000000 -29.29%, #434343 129.55%);
+  color: white;
+}
+
+.badge-default {
+  background: #444;
+  color: white;
+}
+
+/* Profit / Loss colors */
+.text-profit {
+  color: #4caf50;
+  font-weight: bold;
+}
+
+.text-loss {
+  color: #ff5252;
+  font-weight: bold;
+}
+
+/* Load More Wrapper */
+.load_more_wrapper {
+  text-align: center;
+  padding: 10px;
+}
+
+.load-more-btn {
+  /* Agar pehle se load-more-btn define nahi hai toh ye add karein */
+  cursor: pointer;
+  padding: 8px 16px;
+  border-radius: 4px;
+  background-color: rgba(65, 72, 91, 1);
+  color: white;
+  border: none;
+}

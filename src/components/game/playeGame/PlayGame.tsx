@@ -1,34 +1,36 @@
-import React, { useContext, useEffect, useState } from "react";
+import React, { useContext, useEffect, useState, useRef } from "react";
 import "./PlayGame.css";
-import { useHomeContext, type TeamKey } from "../../../context/HomeConetx";
+import { useHomeContext, type TeamKey, initialBetsState } from "../../../context/HomeConetx";
 import { useSocketContext } from "../../../context/socket/SocketContext";
-import { initialBetsState } from "../../../context/HomeConetx";
 import { SoundContext } from "../../../context/SoundContext";
 import { playChipSound } from "../../../utils/gameSetting";
 import { formatNumber, getButtonIcon } from "../../../utils/helper";
 import { icon } from "../../../utils/icon";
 
 const PlayGame: React.FC = () => {
-  const { info, gameStatus, roundInfo, socket, prvResults, cardResult, setPrvResults } = useSocketContext();
-  const [newRoundStart, setNewRoundStart] = useState<boolean>(false);
-  const [winnerColor, setWinnerColor] = useState<string | null>(null);
+  const { 
+    info, gameStatus, roundInfo, socket, prvResults, 
+    cardResult, setPrvResults, betPlaceSucc, setBetPlaceSucc 
+  } = useSocketContext();
 
   const { 
     betAmount, allBetsTotal, betsState, setBetsState, 
-    setAllBetsTotal, setBetHistory, setTimeProgress, setBalancePopup 
+    setAllBetsTotal, setBetHistory, setTimeProgress, 
+    setBalancePopup, setMaxBetPopup 
   } = useHomeContext();
+
   const { sound } = useContext(SoundContext);
+  const [newRoundStart, setNewRoundStart] = useState<boolean>(false);
+  const [winnerColor, setWinnerColor] = useState<string | null>(null);
+  const hasEmittedRef = useRef(false);
 
   const betMapping: Record<string, number> = { r: 0, n: 1, a: 2 };
 
-  // Color logic mapping
   const getRectClass = (num: number) => {
     if (num === 0) return "rect-green";
-    const redNumbers = [1, 2, 3, 4, 5, 6, 7]; 
-    return redNumbers.includes(num) ? "rect-red" : "rect-black";
+    return [1, 2, 3, 4, 5, 6, 7].includes(num) ? "rect-red" : "rect-black";
   };
 
-  // Set Winner Button Highlight
   useEffect(() => {
     if (cardResult !== null) {
       const num = Number(cardResult);
@@ -40,24 +42,24 @@ const PlayGame: React.FC = () => {
     }
   }, [cardResult]);
 
-  // Handle Game States and Push/Pop History
+  // 2. Main Game Loop Logic
   useEffect(() => {
     if (gameStatus === "ENDED") {
-      // Push New Result to History (at the start)
       if (cardResult !== null) {
-        setPrvResults((prev: any[]) => {
-          const newList = [cardResult, ...prev];
-          return newList.slice(0, 7); // Always keep only 7
+        setPrvResults((prev) => {
+          const isDuplicate = prev[0] === cardResult; 
+          if (isDuplicate) return prev; 
+          const updated = [cardResult, ...prev];
+          return updated.slice(0, 7);
         });
       }
 
-      // Reset betting UI
       setBetsState(JSON.parse(JSON.stringify(initialBetsState)));
       setAllBetsTotal(0);
       setBetHistory([]);
       setTimeProgress(false);
+      hasEmittedRef.current = false;
 
-      // New Round Overlay Logic
       const showTimer = setTimeout(() => {
         setNewRoundStart(true);
         const hideTimer = setTimeout(() => {
@@ -74,32 +76,61 @@ const PlayGame: React.FC = () => {
       setTimeProgress(true);
       setNewRoundStart(false); 
       setWinnerColor(null);
+      hasEmittedRef.current = false;
+      setBetPlaceSucc(false);
     }
 
-    // Emit bets to socket when processing
-    if (gameStatus === "PROCESSING") {
+    if (gameStatus === "PROCESSING" && !hasEmittedRef.current) {
       const activeBets = Object.entries(betsState)
         .filter(([_, value]: any) => value.total > 0)
         .map(([key, value]: any) => `${betMapping[key]}-${value.total}`);
 
       if (activeBets.length > 0 && socket) {
         socket.emit("message", `BT:${roundInfo?.id}:${activeBets.join(",")}`);
+        hasEmittedRef.current = true;
       }
     }
   }, [gameStatus, cardResult]);
 
   const handleBet = (team: TeamKey) => {
     if (newRoundStart || (gameStatus !== "STARTING" && gameStatus !== "START")) return;
-    const currentBalance = Number(info?.balance);
-    if (betAmount > currentBalance || (allBetsTotal + betAmount) > currentBalance) {
+    const totalBetDataAmount = betAmount + allBetsTotal;
+    // const currentBalance = Number(info?.balance);
+
+    if (
+      betAmount > Number(info?.balance) ||
+      betAmount <= 0 ||
+      totalBetDataAmount > Number(info?.balance)
+    ) {
       setBalancePopup(true);
       return;
     }
+
+    if (totalBetDataAmount > 25000) {
+      setMaxBetPopup(true);
+      return;
+    }
+
+    if (sound) {
+      playChipSound();
+    }
+
+    if (totalBetDataAmount > 25000) {
+      if (setMaxBetPopup) setMaxBetPopup(true);
+      return;
+    }
+
     if (sound) playChipSound();
+
     setBetsState((prev: any) => ({
       ...prev,
-      [team]: { ...prev[team], total: prev[team].total + betAmount }
+      [team]: { 
+        ...prev[team], 
+        total: prev[team].total + betAmount,
+        bets: [...(prev[team].bets || []), betAmount] 
+      }
     }));
+    
     setAllBetsTotal((prev: number) => prev + betAmount);
     setBetHistory((prev: any) => [...prev, { team, amount: betAmount }]);
   };
@@ -111,7 +142,7 @@ const PlayGame: React.FC = () => {
           <div className="btn-circle-indicator"></div>
           <span className="multiplier-text">x2</span>
           {betsState.a.total > 0 && (
-            <div className="bet_coin_amt" style={{ backgroundImage: `url(${getButtonIcon(betsState.a.total)})` }}>
+            <div className={`bet_coin_amt ${betPlaceSucc ? 'placed' : ''}`} style={{ backgroundImage: `url(${getButtonIcon(betsState.a.total)})` }}>
               {formatNumber(betsState.a.total)}
             </div>
           )}
@@ -121,7 +152,7 @@ const PlayGame: React.FC = () => {
           <div className="btn-circle-indicator"></div>
           <span className="multiplier-text">x14</span>
           {betsState.n.total > 0 && (
-            <div className="bet_coin_amt" style={{ backgroundImage: `url(${getButtonIcon(betsState.n.total)})` }}>
+            <div className={`bet_coin_amt ${betPlaceSucc ? 'placed' : ''}`} style={{ backgroundImage: `url(${getButtonIcon(betsState.n.total)})` }}>
               {formatNumber(betsState.n.total)}
             </div>
           )}
@@ -131,18 +162,22 @@ const PlayGame: React.FC = () => {
           <div className="btn-circle-indicator"></div>
           <span className="multiplier-text">x2</span>
           {betsState.r.total > 0 && (
-            <div className="bet_coin_amt" style={{ backgroundImage: `url(${getButtonIcon(betsState.r.total)})` }}>
+            <div className={`bet_coin_amt ${betPlaceSucc ? 'placed' : ''}`} style={{ backgroundImage: `url(${getButtonIcon(betsState.r.total)})` }}>
               {formatNumber(betsState.r.total)}
             </div>
           )}
         </button>
       </div>
 
-      {/* History UI - Shows exactly 7 values */}
       <div className="history_footer_wrapper">
         <div className="game-history-container">
           {prvResults?.slice(0, 7).map((res: any, index: number) => (
-            <div key={`${index}-${res}`} className={`history-rect ${getRectClass(Number(res))}`} />
+            <div 
+              key={`history-${index}-${res}-${Math.random()}`} 
+              className={`history-rect ${getRectClass(Number(res))} ${index === 0 ? "new-result-anim" : ""}`} 
+            >
+              {/* <span style={{fontSize: '10px', color: 'white'}}>{res}</span> */}
+            </div>
           ))}
         </div>
       </div>

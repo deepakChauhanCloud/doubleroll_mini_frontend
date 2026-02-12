@@ -21,26 +21,26 @@ export const betDataList: BetData[] = [
   // { chipAmount: "10K", chipColor: "purpulChip", betAmount: 10000 },
 ];
 
-export const betButtons: BetButton[] = [
-  { btnNo: "2", teamKey: "a" },
-  { btnNo: "4", teamKey: "b" },
-  { btnNo: "6", teamKey: "c" },
-  { btnNo: "8", teamKey: "d" },
-  { btnNo: "10", teamKey: "e" },
-  { btnNo: "12", teamKey: "f" },
-  { btnNo: "1", teamKey: "g" },
-  { btnNo: "3", teamKey: "h" },
-  { btnNo: "5", teamKey: "i" },
-  { btnNo: "7", teamKey: "j" },
-  { btnNo: "9", teamKey: "k" },
-  { btnNo: "11", teamKey: "l" },
-  { btnNo: "1-6", teamKey: "m" },
-  { btnNo: "even", teamKey: "n" },
-  { btnNo: "g", teamKey: "o" },
-  { btnNo: "r", teamKey: "p" },
-  { btnNo: "odd", teamKey: "q" },
-  { btnNo: "7-12", teamKey: "r" },
-];
+// export const betButtons: BetButton[] = [
+//   { btnNo: "2", teamKey: "a" },
+//   { btnNo: "4", teamKey: "b" },
+//   { btnNo: "6", teamKey: "c" },
+//   { btnNo: "8", teamKey: "d" },
+//   { btnNo: "10", teamKey: "e" },
+//   { btnNo: "12", teamKey: "f" },
+//   { btnNo: "1", teamKey: "g" },
+//   { btnNo: "3", teamKey: "h" },
+//   { btnNo: "5", teamKey: "i" },
+//   { btnNo: "7", teamKey: "j" },
+//   { btnNo: "9", teamKey: "k" },
+//   { btnNo: "11", teamKey: "l" },
+//   { btnNo: "1-6", teamKey: "m" },
+//   { btnNo: "even", teamKey: "n" },
+//   { btnNo: "g", teamKey: "o" },
+//   { btnNo: "r", teamKey: "p" },
+//   { btnNo: "odd", teamKey: "q" },
+//   { btnNo: "7-12", teamKey: "r" },
+// ];
 
 // export const getButtonIcon = (amount: number): string => {
 //   if (amount >= 10000) return icon?.purpulChip;
@@ -206,3 +206,58 @@ export const payoutData = [
     payout: 1.94,
   },
 ];
+
+
+
+export const formatTimeAsArray = (time :any ) => {
+  if (time == null || time < 0)
+    return ["0", "0", ":", "0", "0", ".", "0", "0", "0"];
+
+  const minutes = Math.floor(time / 60000);
+  const seconds = Math.floor((time % 60000) / 1000);
+  const milliseconds = time % 1000;
+
+  const formattedTime =
+    `${minutes < 10 ? `0${minutes}` : minutes}:` +
+    `${seconds < 10 ? `0${seconds}` : seconds}.` +
+    `${milliseconds.toString().padStart(3, "0")}`;
+
+  return formattedTime.split("");
+};
+export const generateFakeBets = () => {
+  const fakeUsers = [
+    "us***it",
+    "he***tm",
+    "fh***fk",
+    "ne***ik",
+    "de***r8",
+    "dl***74",
+    "hd***d7",
+    "hu***44",
+    "ur**65",
+    "dn***ur",
+  ];
+
+  const betCount = Math.floor(Math.random() * 71) + 30;
+
+  const allowedBetAmounts = [
+    50, 60, 70, 90, 100, 110, 140, 150, 300, 480, 500, 550, 1000, 11500, 2000,
+    5000, 10000, 20000,
+  ];
+
+  return Array.from({ length: betCount }, () => ({
+    userName: fakeUsers[Math.floor(Math.random() * fakeUsers.length)],
+    betAmount:
+      allowedBetAmounts[Math.floor(Math.random() * allowedBetAmounts.length)],
+    chip: Math.floor(Math.random() * 3),
+    isFake: true,
+  }));
+};
+
+export function formatBalance(  amount: number | undefined): string {
+  if (amount === undefined || amount === null) return "";
+  return new Intl.NumberFormat("en-IN", {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  }).format(amount);
+}

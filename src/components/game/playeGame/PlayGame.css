@@ -74,21 +74,18 @@
   border-width: 0.72px;
 }
 
-/* Green Rect with Gradient Border */
 .rect-green {
   background-color: #209985;
   border-image-source: linear-gradient(180deg, #209985 0%, #d6d5d6 100%);
   border-image-slice: 1;
 }
 
-/* Red Rect with Gradient Border */
 .rect-red {
   background-color: #e63b45;
   border-image-source: linear-gradient(180deg, #e63b45 0%, #d6d5d6 100%);
   border-image-slice: 1;
 }
 
-/* Black Rect with Gradient Border */
 .rect-black {
   background-color: #1a1a1a;
   border-image-source: linear-gradient(180deg, #1a1a1a 0%, #d6d5d6 100%);
@@ -97,12 +94,12 @@
 
 .bet_coin_amt {
   position: absolute;
-  top: 0px; /* Thoda upar adjust kiya */
-  right: 0px; /* Thoda side mein adjust kiya */
-  background-size: contain; /* Pure chip dikhane ke liye */
+  top: 0px; 
+  right: 0px; 
+  background-size: contain; 
   background-repeat: no-repeat;
   background-position: center;
-  width: 30px; /* Icon size thoda bada kiya readable hone ke liye */
+  width: 30px; 
   height: 30px;
   color: #000;
   font-weight: 700;
@@ -129,7 +126,6 @@
   overflow: visible !important;
 }
 
-/* Baki Rectangles aur Button CSS same rahega... */
 
 
 
@@ -164,19 +160,15 @@
 }
 
 
-/* Golden Winner Highlight - Only Color #ffb322 */
 .win-odds-btn {
   position: relative;
   z-index: 5;
-  /* Sirf border aur shadow ka color #ffb322 rakha hai */
   border: 2px solid #ffb322 !important; 
   box-shadow: 0 0 15px #ffb322;
   
-  /* Pop up down animation trigger */
   animation: popup-down 0.6s infinite alternate ease-in-out;
 }
 
-/* Sirf Up aur Down (Scale) move karne ke liye */
 @keyframes popup-down {
   0% {
     transform: scale(1); /* Normal position */
@@ -186,7 +178,6 @@
   }
 }
 
-/* Button ke andar ka indicator bhi golden ho jayega */
 .win-odds-btn .btn-circle-indicator {
   border-color: #ffb322 !important;
   box-shadow: 0 0 5px #ffb322;

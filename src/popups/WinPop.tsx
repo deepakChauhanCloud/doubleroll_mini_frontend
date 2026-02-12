@@ -1,32 +1,41 @@
 import React, { useEffect } from "react";
 import "./Popup.css";
 import { useSocketContext } from "../context/socket/SocketContext";
+import { icon } from "../utils/icon";
 
 const WinPop: React.FC = () => {
-  const { winPopup, setWinPopup, settlementData } = useSocketContext();
-
+  const { winPopup, setWinPopup, cashout } = useSocketContext();
 
   useEffect(() => {
-    let timer: number;
+    let timer: any;
     if (winPopup) {
       timer = setTimeout(() => {
         setWinPopup(false);
       }, 3000);
     }
     return () => {
-      clearTimeout(timer);
+      if (timer) clearTimeout(timer);
     };
   }, [winPopup, setWinPopup]);
 
+  if (!winPopup) return null;
+
   return (
     <div className="toast-center">
-      {settlementData?.status === "WIN" ? (
-        <div className="toast-container green-toast">{`Win Amount: ${settlementData?.mywinningAmount}`}</div>
+      {cashout?.status === "WIN" ? (
+        <div className="toast-container win-container">
+          <div className="image-wrapper">
+            <img src={icon.winIcon} alt="win"/>
+            <span className="overlay-text">Win Amount: {cashout?.mywinningAmount || 0}</span>
+          </div>
+        </div>
       ) : (
-        <div
-          className="toast-container red-toast"
-          style={{ width: "40%", display: "flex", justifyContent: "center" }}
-        >{`YOU LOSS`}</div>
+        <div className="toast-container loss-container">
+          <div className="image-wrapper">
+            <img src={icon.lossIcon} alt="loss"/>
+            <span className="overlay-text">YOU LOSS</span>
+          </div>
+        </div>
       )}
     </div>
   );

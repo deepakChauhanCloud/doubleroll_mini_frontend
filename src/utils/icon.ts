@@ -29,6 +29,7 @@ import blankpurpul from '../assets/purplen.svg';
 import RedLine from '../assets/redLine.svg';
 import successIcon from '../assets/betPlaced.svg';
 import lossIcon from '../assets/lossIcon.svg';
+import winIcon from '../assets/yellowLine.svg';
 
 export type IconType = {
   [key: string]: string;
@@ -64,5 +65,6 @@ export const icon: IconType = {
   blankpurpul,
   RedLine,
   successIcon,
-  lossIcon
+  lossIcon,
+  winIcon,
 };

@@ -1,10 +1,14 @@
-import React, { createContext, useContext, useEffect, useState } from "react";
-import type { ReactNode } from "react";
+import React, {
+  createContext,
+  useContext,
+  useEffect,
+  useState,
+  type ReactNode,
+  useMemo,
+} from "react";
 import { Socket } from "socket.io-client";
 import type { Info, RoundInfo } from "../../types/socketType";
 import { createSocket } from "../../utils/newSocket";
-import { initialBetsState, useHomeContext } from "../HomeConetx";
-import { SoundContext } from "../SoundContext";
 import { pauseBgMusic, pauseWheelSound } from "../../utils/gameSetting";
 
 interface SocketContextProps {
@@ -16,7 +20,7 @@ interface SocketContextProps {
   roundInfo: RoundInfo;
   cardResult: number | null;
   prvResults: any[];
-  setPrvResults: React.Dispatch<React.SetStateAction<any[]>>; 
+  setPrvResults: React.Dispatch<React.SetStateAction<any[]>>;
   betPlaceSucc: boolean;
   setBetPlaceSucc: React.Dispatch<React.SetStateAction<boolean>>;
   winPopup: boolean;
@@ -30,21 +34,20 @@ interface SocketContextProps {
   lastResult: string;
   colorData: any[];
   miliSecond: string;
-  setWinningNo: React.Dispatch<React.SetStateAction<number | null>>;
   winningNo: number | null;
+  setWinningNo: React.Dispatch<React.SetStateAction<number | null>>;
+  cashout: any;
+  setCashout: React.Dispatch<React.SetStateAction<any>>;
 }
 
 export const SocketContext = createContext<SocketContextProps | undefined>(undefined);
 
 export const SocketProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
-  const rawQuery = window.location.search.substring(1);
-  const decodedQuery = decodeURIComponent(rawQuery);
-  
-  // States
-  const [info, setInfo] = useState<Info>({ user_id: "", operator_id: "", balance: "" });
+  const queryParams = useMemo(() => Object.fromEntries(new URLSearchParams(window.location.search)), []);
+
+  const [info, setInfo] = useState<Info>({ user_id: "", operator_id: "", balance: "0" });
   const [socketConnected, setSocketConnected] = useState<boolean>(false);
   const [socket, setSocket] = useState<Socket | null>(null);
-  const [token, setToken] = useState<string>("");
   const [gameStatus, setGameStatus] = useState<string | null>(null);
   const [cardResult, setCardResult] = useState<number | null>(null);
   const [prvResults, setPrvResults] = useState<any[]>([]);
@@ -53,33 +56,33 @@ export const SocketProvider: React.FC<{ children: ReactNode }> = ({ children }) 
   const [settlementData, setSettlementData] = useState<any>(null);
   const [winPopup, setWinPopup] = useState<boolean>(false);
   const [errorText, setErrorText] = useState<string>("");
-  const [errorModel, setErrorModel] = useState<boolean>(false);
+  const [errorModel, setErrorModel] = useState<boolean>(false); // Isse modal control hoga
   const [lastResult, setLastResult] = useState<string>("0.00");
   const [colorData, setColorData] = useState<any[]>([]);
   const [miliSecond, setMiliSecond] = useState<string>("00");
+  const [cashout, setCashout] = useState<any>(null);
 
+  // --- Auto-close Error Modal Effect ---
+  useEffect(() => {
+    if (errorModel) {
+      const timer = setTimeout(() => {
+        setErrorModel(false);
+      }, 3000);
+      return () => clearTimeout(timer);
+    }
+  }, [errorModel]);
 
-  const { setBetsState } = useHomeContext();
-  const { setSound } = useContext(SoundContext);
-
-  let queryParams: any = {};
-  try {
-    queryParams = JSON.parse('{"' + decodedQuery.replace(/&/g, '","').replace(/=/g, '":"') + '"}', (key, value) => key === "" ? value : decodeURIComponent(value));
-  } catch (e) { queryParams = {}; }
-
+  // --- Main Socket Logic ---
   useEffect(() => {
     if (!queryParams.id) return;
 
     const socketInstance = createSocket(queryParams.id, queryParams.game_id);
     setSocket(socketInstance);
-    setToken(queryParams.id);
 
-    const handleRoll = (data: string) => {
+    const onRoll = (data: string) => {
       try {
         const [lobbyId, value, miliTime, status] = data.split(":");
-        setRoundInfo(prev => ({ ...prev, id: Number(lobbyId), time: value }));
-        
-        // Status mapping
+        setRoundInfo((prev) => ({ ...prev, id: Number(lobbyId), time: value }));
         setGameStatus(status === "START" ? "STARTING" : miliTime);
         setMiliSecond(miliTime);
 
@@ -87,114 +90,75 @@ export const SocketProvider: React.FC<{ children: ReactNode }> = ({ children }) 
           setCardResult(null);
           setWinPopup(false);
           setBetPlaceSucc(false);
-        } else if (["RESULT", "ENDED"].includes(miliTime)) {
-          if (miliTime === "RESULT") {
-            setCardResult(Number(value));
-          }
+          setCashout(null);
+        } else if (miliTime === "RESULT") {
+          setCardResult(Number(value));
         }
-      } catch (err) {
-        console.error("Error parsing roll data:", err);
+      } catch (e) {
+        console.error("Roll parse error", e);
       }
     };
-
-    const handleInfo = (data: Info) => setInfo(data);
-
-    const handleColorData = (data: any) => {
-      try {
-        const parsed = (typeof data === 'string' ? JSON.parse(data) : data).map((item: string) => {
-          const [num, code] = item.split(":");
-          const colorMap: any = { W: "white", B: "black", R: "red" };
-          return { number: parseInt(num, 10), color: colorMap[code] };
-        });
-        setColorData(parsed);
-      } catch (e) { console.error(e); }
-    };
-
-const handleHistory = (data: any) => {
-  try {
-    const parsed = Array.isArray(data) ? data : JSON.parse(data);
- 
-    const latestSeven = parsed.slice(-7).reverse(); 
-    setPrvResults(latestSeven);
-  } catch (e) { 
-    console.error("History parse error:", e); 
-  }
-};
 
     const handleSettlement = (data: any) => {
-      setSettlementData(data);
+      const parsed = typeof data === "string" ? JSON.parse(data) : data;
+      setCashout(parsed);
       setWinPopup(true);
-      if (data?.status === "WIN") {
-        setLastResult(data?.mywinningAmount || data?.amount);
-      } else {
-        setLastResult("0.00");
+      if (parsed?.status === "WIN") {
+        setLastResult(parsed?.mywinningAmount || parsed?.amount || "0.00");
       }
     };
 
+    socketInstance.on("ROLL", onRoll);
+    socketInstance.on("info", (data) => setInfo(data));
+    socketInstance.on("history_data", (data) => {
+      try {
+        const parsed = Array.isArray(data) ? data : JSON.parse(data);
+        const formattedHistory = [...parsed].reverse().slice(0, 7);
+        setPrvResults(formattedHistory);
+      } catch (err) {
+        console.error("History parse error", err);
+      }
+    });
+    socketInstance.on("settlement", handleSettlement);
+    
+    socketInstance.on("betError", (msg: any) => {
+        // API se message object bhi aa sakta hai string bhi
+        const message = typeof msg === 'object' ? msg.message : msg;
+        setErrorText(message || "Something went wrong");
+        setErrorModel(true);
+    });
+
+    socketInstance.on("bet", () => setBetPlaceSucc(true));
     socketInstance.on("connect", () => setSocketConnected(true));
     socketInstance.on("disconnect", () => {
       setSocketConnected(false);
-      setBetsState(initialBetsState);
-      setSound(false);
       pauseWheelSound();
       pauseBgMusic();
     });
 
-    socketInstance.on("info", handleInfo);
-    socketInstance.on("roll", handleRoll);
-    socketInstance.on("color_data", handleColorData);
-    socketInstance.on("history_data", handleHistory);
-    socketInstance.on("settlement", handleSettlement);
-    socketInstance.on("bet", () => setBetPlaceSucc(true));
-    socketInstance.on("betError", (data: string) => {
-      setErrorText(data);
-      setErrorModel(true);
-    });
     return () => {
-      socketInstance.off("connect");
-      socketInstance.off("disconnect");
-      socketInstance.off("roll");
-      socketInstance.off("info");
-      socketInstance.off("color_data");
-      socketInstance.off("history_data");
-      socketInstance.off("settlement");
+      socketInstance.removeAllListeners();
       socketInstance.disconnect();
     };
-  }, [queryParams.id, queryParams.game_id]);
+  }, [queryParams]);
 
-  const value: SocketContextProps = {
-    info,
-    socketConnected,
-    socket,
-    token,
-    gameStatus,
-    roundInfo,
-    cardResult,
-    prvResults,
-    // setCardResult,
-    setPrvResults,
-    betPlaceSucc,
-    setBetPlaceSucc,
-    winPopup,
-    setWinPopup,
-    settlementData,
-    setSettlementData,
-    errorText,
-    setErrorText,
-    errorModel,
-    setErrorModel,
-    lastResult,
-    colorData,
-    miliSecond,
-    winningNo: cardResult,
-    setWinningNo: setCardResult
+  const value = {
+    info, socketConnected, socket, token: queryParams.id || "",
+    gameStatus, roundInfo, cardResult, prvResults, setPrvResults,
+    betPlaceSucc, setBetPlaceSucc, winPopup, setWinPopup,
+    settlementData, setSettlementData, errorText, setErrorText,
+    errorModel, setErrorModel, lastResult, colorData, miliSecond,
+    winningNo: cardResult, setWinningNo: setCardResult,
+    cashout, setCashout,
   };
 
-  return <SocketContext.Provider value={value}>{children}</SocketContext.Provider>;
+  return (
+    <SocketContext.Provider value={value}>{children}</SocketContext.Provider>
+  );
 };
 
 export const useSocketContext = () => {
   const context = useContext(SocketContext);
-  if (!context) throw new Error("useSocketContext must be used within SocketProvider");
+  if (!context) throw new Error("useSocketContext error");
   return context;
 };

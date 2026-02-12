@@ -8,9 +8,9 @@ import WinPop from "../../popups/WinPop";
 import Network from "../../popups/Network";
 import Error from "../../popups/Error";
 import { useHomeContext } from "../../context/HomeConetx";
-import LowAmount from "../../popups/LowAmount";
 import MaxBetPopup from "../../popups/MaxBetPopup";
 import { SoundContext } from "../../context/SoundContext";
+import LowAmount from "../../popups/LowAmount";
 
 const Header: React.FC = () => {
   const { 
@@ -73,7 +73,7 @@ const Header: React.FC = () => {
         {/* Back Button */}
         <div className="header_left" onClick={handelBack}>
           <div className="header_img">
-            <img src={icon?.homeIcon} alt="Home" width={16} />
+            <img src={icon?.homeIcon} alt="Home" width={22} />
           </div>
         </div>
 

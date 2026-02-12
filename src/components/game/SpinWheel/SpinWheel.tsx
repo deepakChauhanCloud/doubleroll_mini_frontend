@@ -19,6 +19,8 @@ const SpinWheel: React.FC = () => {
   const [animate, setAnimate] = useState("static");
   const [winningIndex, setWinningIndex] = useState<number | null>(null);
 
+  
+
   useEffect(() => {
     const isResult = gameStatus?.toLowerCase() === "result";
 

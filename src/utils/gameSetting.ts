@@ -1,7 +1,7 @@
 import { Howl, Howler } from "howler";
 import ChipSound from "../sound/place-chip.mp3";
 import WheelSound from "../sound/wheel-DoKR1MC7.mp3";
-import BgMusic from "../sound/rotate-MQII0j4y.mp3";
+import BgMusic from "../sound/music_first_8s.4f9c6ce0.mp3";
 
 let chipSound: Howl | null = null;
 let wheelSound: Howl | null = null;
