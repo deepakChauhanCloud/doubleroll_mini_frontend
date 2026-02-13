@@ -1,6 +1,7 @@
 import React, { useEffect } from "react";
 import "./Popup.css";
 import { useSocketContext } from "../context/socket/SocketContext";
+import { icon } from "../utils/icon";
 
 
 const Error: React.FC = () => {
@@ -19,9 +20,16 @@ const Error: React.FC = () => {
   }, [errorModel, setErrorModel]);
 
   return (
-    <div className="toast-center">
-      <div className="toast-container red-toast">{errorText}</div>
-    </div>
+    // <div className="toast-center">
+    //   <div className="toast-container red-toast">{errorText}</div>
+    // </div>
+
+       <div className="toast-container loss-container">
+              <div className="image-wrapper">
+                <img src={icon.lossIcon} alt="loss" />
+                <span className="overlay-text">{errorText}</span>
+              </div>
+            </div>
   );
 };
 

@@ -1,7 +1,7 @@
 import React, { useEffect } from "react";
 import "./Popup.css";
 import { useHomeContext } from "../context/HomeConetx";
-
+import { icon } from "../utils/icon";
 
 const LowAmount: React.FC = () => {
   const { balancePopup, setBalancePopup } = useHomeContext();
@@ -19,7 +19,12 @@ const LowAmount: React.FC = () => {
   return (
     <div className="toast-center">
       {balancePopup && (
-        <div className="toast-container red-toast">Insufficient Balance</div>
+        <div className="toast-container loss-container">
+          <div className="image-wrapper">
+            <img src={icon.lossIcon} alt="loss" />
+            <span className="overlay-text"> Insufficient Balance</span>
+          </div>
+        </div>
       )}
     </div>
   );

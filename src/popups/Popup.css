@@ -24,8 +24,8 @@
     right: 0;
     top: 6px;
     animation: scale-up-center 0.4s cubic-bezier(0.39, 0.575, 0.565, 1) both;
-    box-shadow: 0 1px 10px 0 rgba(0, 0, 0, 0.1),
-      0 2px 15px 0 rgba(0, 0, 0, 0.05);
+    /* box-shadow: 0 1px 10px 0 rgba(0, 0, 0, 0.1),
+      0 2px 15px 0 rgba(0, 0, 0, 0.05); */
     box-sizing: border-box;
     cursor: pointer;
     direction: ltr;
@@ -96,15 +96,15 @@
   /* Win container specific styles */
   .win-container .overlay-text {
     color: #FFFFFF; /* Green color for win amount */
-    font-size: 16px;
-    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+    font-size: 10px;
+    /* text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8); */
   }
 
   /* Loss container specific styles */
   .loss-container .overlay-text {
     color: #FFFFFF; /* Red color for loss */
-    font-size: 16px;
-    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+    font-size: 10px;
+    /* text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8); */
   }
 
   /* Toast container modifications for overlay */
@@ -158,7 +158,7 @@
     color: #ffffff; /* Red color for max bet warning */
     font-size: 10px;
     font-weight: 700;
-    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+    /* text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7); */
     white-space: nowrap;
     letter-spacing: 0.5px;
     z-index: 2;
@@ -199,7 +199,7 @@
 /* For even smaller devices */
 @media (max-width: 360px) {
   .overlay-text {
-    font-size: 12px !important;
+    font-size: 10px !important;
   }
   
   .image-wrapper img {
@@ -232,7 +232,7 @@
   
   .win-container .overlay-text,
   .loss-container .overlay-text {
-    font-size: 14px;
+    font-size: 10px;
   }
 }
 

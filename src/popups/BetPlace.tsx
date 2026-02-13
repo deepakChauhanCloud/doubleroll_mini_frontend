@@ -1,6 +1,7 @@
 import React, { useEffect } from "react";
 import "./Popup.css";
 import { useSocketContext } from "../context/socket/SocketContext";
+import { icon } from "../utils/icon";
 
 const BetPlace: React.FC = () => {
   const { betPlaceSucc, setBetPlaceSucc } = useSocketContext();
@@ -19,9 +20,13 @@ const BetPlace: React.FC = () => {
   return (
     <div className="toast-center">
       {betPlaceSucc && (
-        <div className="toast-container" style={{ color: "#1df59a" }}>
-          Bet Placed Successfully
-        </div>
+    
+         <div className="toast-container win-container">
+                  <div className="image-wrapper">
+                    <img src={icon.greenLine} alt="win"/>
+                    <span className="overlay-text">Bet Placed Successfully</span>
+                  </div>
+                </div>
       )}
     </div>
   );

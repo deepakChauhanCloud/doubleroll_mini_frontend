@@ -58,9 +58,11 @@ const Network: React.FC = () => {
     <>
       {isSlowNetwork && (
         <div className="toast-center">
-          <div className="toast-container red-toast">
-            {/* <img src={icon.RedLine} alt=""/> */}
-            Low Internet Connection
+          <div className="toast-container loss-container">
+            <div className="image-wrapper">
+              <img src={icon.lossIcon} alt="loss" />
+              <span className="overlay-text" style={{fontSize:"10px"}}>Low Internet Connection </span>
+            </div>
           </div>
         </div>
       )}
